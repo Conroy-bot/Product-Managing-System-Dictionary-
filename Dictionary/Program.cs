@@ -28,8 +28,8 @@ namespace Dictionary
             products[p1.Name.ToLower()] = p1;
             Product p2 = new("Coke", "The drink that is very well known worldwide", 20);
             products[p2.Name.ToLower()] = p2;
-            Product p3 = new("Clover", "Milk, yogurt and many cheeses for you.", 30);
-            products[p3.Name] = p3;
+            Product p3 = new("Clover", "Milk, yogurt and many types cheese for you.", 30);
+            products[p3.Name.ToLower()] = p3;
 
             while (true)
             {
@@ -55,6 +55,7 @@ namespace Dictionary
                             break;
 
                         case 2:
+                            Console.Clear();    
                             SearchProduct(products);
                             break;
 
@@ -97,15 +98,23 @@ namespace Dictionary
             {
                 Console.WriteLine("Enter product name");
                 string name = Console.ReadLine();
-                Console.WriteLine("Enter product description");
-                string description = Console.ReadLine();
-                Console.WriteLine("Enter price");
-                double price = Convert.ToDouble(Console.ReadLine());
+              
 
-                Product product = new Product(name, description, price);
-                dictionary[name.ToLower()] = product;
+                if (!dictionary.ContainsKey(name.ToLower()))
+                    {
+                    Console.WriteLine("Enter product description");
+                    string description = Console.ReadLine();
+                    Console.WriteLine("Enter price");
+                    double price = Convert.ToDouble(Console.ReadLine());
+                    Product product = new Product(name, description, price);
+                    dictionary[name.ToLower()] = product;
 
-                Console.WriteLine($"Added product {name} ");
+                    Console.WriteLine($"Added product {name} "); 
+                    }
+                else
+                {
+                    Console.WriteLine($"{name} is already in the system");
+                }
             }
             catch (FormatException ex)
             {
@@ -165,18 +174,19 @@ namespace Dictionary
 
         private static void DeleteProduct(Dictionary<string, Product> dictionary)
         {
-            int i = 1;
-            Console.WriteLine($"Which product would you like to delete?");
+            
+            Console.WriteLine($"Which product would you like to delete?\n");
             foreach (var product in dictionary)
             {
-                Console.WriteLine($"{i++}.{product.Value.Name}\n");
+                Console.WriteLine($"{product.Value.Name}");
             }
-            Console.WriteLine($"Please write the name of the product");
+            Console.WriteLine($"\nPlease write the name of the product:");
             string answer= Console.ReadLine().ToLower();
 
             if (dictionary.ContainsKey(answer))
             {
                 dictionary.Remove(answer);
+                Console.WriteLine($"{answer} has been deleted");
             }
             else
             {
